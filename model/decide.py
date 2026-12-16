@@ -1,16 +1,16 @@
 import hashlib
-import json
 import subprocess
 import sys
 import time
-from pathlib import Path
 
 SHA = "7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa"
 
 
 class Model:
     def __init__(self, path):
-        if hashlib.file_digest(open(path, 'rb'), 'sha256').hexdigest() != SHA:
+        with open(path,'rb') as f:
+            fingerprint=hashlib.file_digest(f, 'sha256').hexdigest()
+        if fingerprint != SHA:
             raise ValueError("Unexpected model digest")
         start = time.perf_counter_ns()
         self.proc = subprocess.Popen(['local/choose', path], stdin=-1, stdout=-1, text=True)
@@ -34,17 +34,3 @@ class Model:
         self.proc.stdin.close()
         if self.proc.wait():
             raise RuntimeError("Decoder failed")
-
-
-def plan_prompt(q):
-    return ("Classify by requested answer. A = country. B = continent. "
-            "Which nation? A. On which continent? B. Which country? A. "
-            "What continent? B. " + q + " Answer with the letter A or B only.")
-
-
-if __name__ == '__main__':
-    model = Model(sys.argv[1])
-    print(model.load_ns, flush=True)
-    for w in ['country', 'continent', 'nation', 'continent']:
-        print(model.run(plan_prompt(f'Which {w} contains a city in region "R19"?')),flush=True)
-    model.close()

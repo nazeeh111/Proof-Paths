@@ -10,3 +10,6 @@ local/
 *.log
 *.aux
 *.out
+.atlas-upstream/
+.audit-replay/
+.venv-audit/

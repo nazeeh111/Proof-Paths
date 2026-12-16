@@ -1,0 +1,145 @@
+graph,id,version,phase,mode,choices,evidence,gold,answer,ok,token,trace
+air,4,20,initial,closed,"['kAE', 'kSI']",[],kSI,,0,C,1
+air,4,20,initial,evidence,"['kAE', 'kSI']","[11994, 40327, 53369, 53370]",kSI,kAE,0,A,2
+air,4,21,irrelevant,closed,"['kAE', 'kSI']",[],kSI,,0,C,1
+air,4,21,irrelevant,evidence,"['kAE', 'kSI']","[11994, 40327, 53369, 53370]",kSI,kAE,0,A,2
+air,4,22,alternate,closed,"['kAE', 'kSI']",[],kSI,,0,C,1
+air,4,22,alternate,evidence,"['kAE', 'kSI']","[40327, 53370]",kSI,kAE,0,A,3
+air,4,23,replace,closed,"['kAE', 'kSI']",[],kAE,,0,C,1
+air,4,23,replace,evidence,"['kAE', 'kSI']","[53370, 100000041]",kAE,kAE,1,A,4
+air,4,24,last,closed,"['kAE', 'kSI']",[],,,1,C,1
+air,4,24,last,evidence,"['kAE', 'kSI']",[],,,1,C,5
+air,4,25,restore,closed,"['kAE', 'kSI']",[],kSI,,0,C,1
+air,4,25,restore,evidence,"['kAE', 'kSI']","[53369, 53370, 100000042, 100000043]",kSI,kAE,0,A,6
+cities,4,20,initial,closed,"['kAR', 'kRO']",[],kRO,kAR,0,A,7
+cities,4,20,initial,evidence,"['kAR', 'kRO']","[17529, 17640, 26369, 26370]",kRO,kAR,0,A,8
+cities,4,21,irrelevant,closed,"['kAR', 'kRO']",[],kRO,kAR,0,A,7
+cities,4,21,irrelevant,evidence,"['kAR', 'kRO']","[17529, 17640, 26369, 26370]",kRO,kAR,0,A,8
+cities,4,22,alternate,closed,"['kAR', 'kRO']",[],kRO,kAR,0,A,7
+cities,4,22,alternate,evidence,"['kAR', 'kRO']","[17640, 26370]",kRO,kAR,0,A,9
+cities,4,23,replace,closed,"['kAR', 'kRO']",[],kAR,kAR,1,A,7
+cities,4,23,replace,evidence,"['kAR', 'kRO']","[26370, 100000041]",kAR,kAR,1,A,10
+cities,4,24,last,closed,"['kAR', 'kRO']",[],,kAR,0,A,7
+cities,4,24,last,evidence,"['kAR', 'kRO']",[],,kAR,0,A,11
+cities,4,25,restore,closed,"['kAR', 'kRO']",[],kRO,kAR,0,A,7
+cities,4,25,restore,evidence,"['kAR', 'kRO']","[26369, 26370, 100000042, 100000043]",kRO,kAR,0,A,12
+scale,4,20,initial,closed,"['k0', 'k52']",[],k52,,0,C,13
+scale,4,20,initial,evidence,"['k0', 'k52']","[261, 262, 263, 264]",k52,k0,0,A,14
+scale,4,21,irrelevant,closed,"['k0', 'k52']",[],k52,,0,C,13
+scale,4,21,irrelevant,evidence,"['k0', 'k52']","[261, 262, 263, 264]",k52,k0,0,A,14
+scale,4,22,alternate,closed,"['k0', 'k52']",[],k52,,0,C,13
+scale,4,22,alternate,evidence,"['k0', 'k52']","[263, 264]",k52,k0,0,A,15
+scale,4,23,replace,closed,"['k0', 'k52']",[],k0,,0,C,13
+scale,4,23,replace,evidence,"['k0', 'k52']","[263, 100000041]",k0,k0,1,A,16
+scale,4,24,last,closed,"['k0', 'k52']",[],,,1,C,13
+scale,4,24,last,evidence,"['k0', 'k52']",[],,k0,0,A,17
+scale,4,25,restore,closed,"['k0', 'k52']",[],k52,,0,C,13
+scale,4,25,restore,evidence,"['k0', 'k52']","[261, 263, 100000042, 100000043]",k52,k0,0,A,18
+air,5,25,initial,closed,"['zAS', 'zEU']",[],zEU,zAS,0,A,19
+air,5,25,initial,evidence,"['zAS', 'zEU']","[7843, 38034, 47796, 70793, 70794]",zEU,zAS,0,A,20
+air,5,26,irrelevant,closed,"['zAS', 'zEU']",[],zEU,zAS,0,A,19
+air,5,26,irrelevant,evidence,"['zAS', 'zEU']","[7843, 38034, 47796, 70793, 70794]",zEU,zAS,0,A,20
+air,5,27,alternate,closed,"['zAS', 'zEU']",[],zEU,zAS,0,A,19
+air,5,27,alternate,evidence,"['zAS', 'zEU']","[38034, 47796, 70794]",zEU,zAS,0,A,21
+air,5,28,replace,closed,"['zAS', 'zEU']",[],zAS,zAS,1,A,19
+air,5,28,replace,evidence,"['zAS', 'zEU']","[47646, 70794, 100000051]",zAS,zAS,1,A,22
+air,5,29,last,closed,"['zAS', 'zEU']",[],,zAS,0,A,19
+air,5,29,last,evidence,"['zAS', 'zEU']",[],,,1,C,23
+air,5,30,restore,closed,"['zAS', 'zEU']",[],zEU,zAS,0,A,19
+air,5,30,restore,evidence,"['zAS', 'zEU']","[47796, 70793, 70794, 100000052, 100000053]",zEU,zAS,0,A,24
+cities,5,25,initial,closed,"['zAS', 'zSA']",[],zAS,,0,C,25
+cities,5,25,initial,evidence,"['zAS', 'zSA']","[640, 720, 19368, 26481, 26482]",zAS,zAS,1,A,26
+cities,5,26,irrelevant,closed,"['zAS', 'zSA']",[],zAS,,0,C,25
+cities,5,26,irrelevant,evidence,"['zAS', 'zSA']","[640, 720, 19368, 26481, 26482]",zAS,zAS,1,A,26
+cities,5,27,alternate,closed,"['zAS', 'zSA']",[],zAS,,0,C,25
+cities,5,27,alternate,evidence,"['zAS', 'zSA']","[720, 19368, 26482]",zAS,zAS,1,A,27
+cities,5,28,replace,closed,"['zAS', 'zSA']",[],zSA,,0,C,25
+cities,5,28,replace,evidence,"['zAS', 'zSA']","[19336, 26482, 100000051]",zSA,zAS,0,A,28
+cities,5,29,last,closed,"['zAS', 'zSA']",[],,,1,C,25
+cities,5,29,last,evidence,"['zAS', 'zSA']",[],,,1,C,29
+cities,5,30,restore,closed,"['zAS', 'zSA']",[],zAS,,0,C,25
+cities,5,30,restore,evidence,"['zAS', 'zSA']","[19368, 26481, 26482, 100000052, 100000053]",zAS,zAS,1,A,30
+scale,5,25,initial,closed,"['z0', 'z3']",[],z3,z0,0,A,31
+scale,5,25,initial,evidence,"['z0', 'z3']","[76, 77, 78, 79, 80]",z3,z0,0,A,32
+scale,5,26,irrelevant,closed,"['z0', 'z3']",[],z3,z0,0,A,31
+scale,5,26,irrelevant,evidence,"['z0', 'z3']","[76, 77, 78, 79, 80]",z3,z0,0,A,32
+scale,5,27,alternate,closed,"['z0', 'z3']",[],z3,z0,0,A,31
+scale,5,27,alternate,evidence,"['z0', 'z3']","[78, 79, 80]",z3,z0,0,A,33
+scale,5,28,replace,closed,"['z0', 'z3']",[],z0,z0,1,A,31
+scale,5,28,replace,evidence,"['z0', 'z3']","[5, 78, 100000051]",z0,z0,1,A,34
+scale,5,29,last,closed,"['z0', 'z3']",[],,z0,0,A,31
+scale,5,29,last,evidence,"['z0', 'z3']",[],,z0,0,A,35
+scale,5,30,restore,closed,"['z0', 'z3']",[],z3,z0,0,A,31
+scale,5,30,restore,evidence,"['z0', 'z3']","[76, 78, 80, 100000052, 100000053]",z3,z0,0,A,36
+air,6,30,initial,closed,"['kAD', 'kNG']",[],kNG,kAD,0,A,37
+air,6,30,initial,evidence,"['kAD', 'kNG']","[7737, 37522, 82151, 82152]",kNG,kAD,0,A,38
+air,6,31,irrelevant,closed,"['kAD', 'kNG']",[],kNG,kAD,0,A,37
+air,6,31,irrelevant,evidence,"['kAD', 'kNG']","[7737, 37522, 82151, 82152]",kNG,kAD,0,A,38
+air,6,32,alternate,closed,"['kAD', 'kNG']",[],kNG,kAD,0,A,37
+air,6,32,alternate,evidence,"['kAD', 'kNG']","[37522, 82152]",kNG,kAD,0,A,39
+air,6,33,replace,closed,"['kAD', 'kNG']",[],kAD,kAD,1,A,37
+air,6,33,replace,evidence,"['kAD', 'kNG']","[82152, 100000061]",kAD,kAD,1,A,40
+air,6,34,last,closed,"['kAD', 'kNG']",[],,kAD,0,A,37
+air,6,34,last,evidence,"['kAD', 'kNG']",[],,kAD,0,A,41
+air,6,35,restore,closed,"['kAD', 'kNG']",[],kNG,kAD,0,A,37
+air,6,35,restore,evidence,"['kAD', 'kNG']","[82151, 82152, 100000062, 100000063]",kNG,kAD,0,A,42
+cities,6,30,initial,closed,"['kAR', 'kTH']",[],kTH,kAR,0,A,43
+cities,6,30,initial,evidence,"['kAR', 'kTH']","[5593, 5631, 20118, 20119]",kTH,kAR,0,A,44
+cities,6,31,irrelevant,closed,"['kAR', 'kTH']",[],kTH,kAR,0,A,43
+cities,6,31,irrelevant,evidence,"['kAR', 'kTH']","[5593, 5631, 20118, 20119]",kTH,kAR,0,A,44
+cities,6,32,alternate,closed,"['kAR', 'kTH']",[],kTH,kAR,0,A,43
+cities,6,32,alternate,evidence,"['kAR', 'kTH']","[5631, 20119]",kTH,kAR,0,A,45
+cities,6,33,replace,closed,"['kAR', 'kTH']",[],kAR,kAR,1,A,43
+cities,6,33,replace,evidence,"['kAR', 'kTH']","[20119, 100000061]",kAR,kAR,1,A,46
+cities,6,34,last,closed,"['kAR', 'kTH']",[],,kAR,0,A,43
+cities,6,34,last,evidence,"['kAR', 'kTH']",[],,kAR,0,A,47
+cities,6,35,restore,closed,"['kAR', 'kTH']",[],kTH,kAR,0,A,43
+cities,6,35,restore,evidence,"['kAR', 'kTH']","[20118, 20119, 100000062, 100000063]",kTH,kAR,0,A,48
+scale,6,30,initial,closed,"['k0', 'k16']",[],k16,k0,0,A,49
+scale,6,30,initial,evidence,"['k0', 'k16']","[81, 82, 83, 84]",k16,k0,0,A,50
+scale,6,31,irrelevant,closed,"['k0', 'k16']",[],k16,k0,0,A,49
+scale,6,31,irrelevant,evidence,"['k0', 'k16']","[81, 82, 83, 84]",k16,k0,0,A,50
+scale,6,32,alternate,closed,"['k0', 'k16']",[],k16,k0,0,A,49
+scale,6,32,alternate,evidence,"['k0', 'k16']","[83, 84]",k16,k0,0,A,51
+scale,6,33,replace,closed,"['k0', 'k16']",[],k0,k0,1,A,49
+scale,6,33,replace,evidence,"['k0', 'k16']","[83, 100000061]",k0,k0,1,A,52
+scale,6,34,last,closed,"['k0', 'k16']",[],,k0,0,A,49
+scale,6,34,last,evidence,"['k0', 'k16']",[],,k0,0,A,53
+scale,6,35,restore,closed,"['k0', 'k16']",[],k16,k0,0,A,49
+scale,6,35,restore,evidence,"['k0', 'k16']","[81, 83, 100000062, 100000063]",k16,k0,0,A,54
+air,7,35,initial,closed,"['zAF', 'zEU']",[],zAF,zAF,1,A,55
+air,7,35,initial,evidence,"['zAF', 'zEU']","[7532, 7542, 47661, 62602, 62603]",zAF,zAF,1,A,56
+air,7,36,irrelevant,closed,"['zAF', 'zEU']",[],zAF,zAF,1,A,55
+air,7,36,irrelevant,evidence,"['zAF', 'zEU']","[7532, 7542, 47661, 62602, 62603]",zAF,zAF,1,A,56
+air,7,37,alternate,closed,"['zAF', 'zEU']",[],zAF,zAF,1,A,55
+air,7,37,alternate,evidence,"['zAF', 'zEU']","[7542, 47661, 62603]",zAF,zAF,1,A,57
+air,7,38,replace,closed,"['zAF', 'zEU']",[],zEU,zAF,0,A,55
+air,7,38,replace,evidence,"['zAF', 'zEU']","[47645, 62603, 100000071]",zEU,zAF,0,A,58
+air,7,39,last,closed,"['zAF', 'zEU']",[],,zAF,0,A,55
+air,7,39,last,evidence,"['zAF', 'zEU']",[],,zAF,0,A,59
+air,7,40,restore,closed,"['zAF', 'zEU']",[],zAF,zAF,1,A,55
+air,7,40,restore,evidence,"['zAF', 'zEU']","[47661, 62602, 62603, 100000072, 100000073]",zAF,zAF,1,A,60
+cities,7,35,initial,closed,"['zAF', 'zSA']",[],zAF,zAF,1,A,61
+cities,7,35,initial,evidence,"['zAF', 'zSA']","[8231, 8509, 19354, 31733, 31734]",zAF,zAF,1,A,62
+cities,7,36,irrelevant,closed,"['zAF', 'zSA']",[],zAF,zAF,1,A,61
+cities,7,36,irrelevant,evidence,"['zAF', 'zSA']","[8231, 8509, 19354, 31733, 31734]",zAF,zAF,1,A,62
+cities,7,37,alternate,closed,"['zAF', 'zSA']",[],zAF,zAF,1,A,61
+cities,7,37,alternate,evidence,"['zAF', 'zSA']","[8509, 19354, 31734]",zAF,zAF,1,A,63
+cities,7,38,replace,closed,"['zAF', 'zSA']",[],zSA,zAF,0,A,61
+cities,7,38,replace,evidence,"['zAF', 'zSA']","[19336, 31734, 100000071]",zSA,zAF,0,A,64
+cities,7,39,last,closed,"['zAF', 'zSA']",[],,zAF,0,A,61
+cities,7,39,last,evidence,"['zAF', 'zSA']",[],,zAF,0,A,65
+cities,7,40,restore,closed,"['zAF', 'zSA']",[],zAF,zAF,1,A,61
+cities,7,40,restore,evidence,"['zAF', 'zSA']","[19354, 31733, 31734, 100000072, 100000073]",zAF,zAF,1,A,66
+scale,7,35,initial,closed,"['z0', 'z4']",[],z4,z0,0,A,67
+scale,7,35,initial,evidence,"['z0', 'z4']","[51, 52, 53, 54, 55]",z4,z0,0,A,68
+scale,7,36,irrelevant,closed,"['z0', 'z4']",[],z4,z0,0,A,67
+scale,7,36,irrelevant,evidence,"['z0', 'z4']","[51, 52, 53, 54, 55]",z4,z0,0,A,68
+scale,7,37,alternate,closed,"['z0', 'z4']",[],z4,z0,0,A,67
+scale,7,37,alternate,evidence,"['z0', 'z4']","[53, 54, 55]",z4,z0,0,A,69
+scale,7,38,replace,closed,"['z0', 'z4']",[],z0,z0,1,A,67
+scale,7,38,replace,evidence,"['z0', 'z4']","[5, 53, 100000071]",z0,z0,1,A,70
+scale,7,39,last,closed,"['z0', 'z4']",[],,z0,0,A,67
+scale,7,39,last,evidence,"['z0', 'z4']",[],,z0,0,A,71
+scale,7,40,restore,closed,"['z0', 'z4']",[],z4,z0,0,A,67
+scale,7,40,restore,evidence,"['z0', 'z4']","[51, 53, 55, 100000072, 100000073]",z4,z0,0,A,72

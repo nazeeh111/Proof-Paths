@@ -38,7 +38,7 @@ class TestGraph(unittest.TestCase):
         self.assertEqual(g.version,1)
 
     def test_projection(self):
-        for mode in ('sql','walk','text','epoch','view'):
+        for mode in ('sql','walk','text','filter','epoch','view'):
             g=engine([(1,'a','member','b'),(2,'a','member','c')],mode)
             q='a',REL[:2]
             self.assertFalse(g.ask(q)[1])
@@ -58,3 +58,27 @@ class TestGraph(unittest.TestCase):
         rows[2]['proof']=rows[1]['proof']
         with self.assertRaises(AssertionError):
             check()
+
+    def test_accept_surviving_alternate_and_alias(self):
+        from score import evaluate
+        from verify import canon
+        rows=list(replay('air',5))
+        for key in ['proof','facts']:
+            rows[1][key]=rows[2][key]
+        rows[1]['answer']='Europe'
+        rows[2]['alternate_after_loss']=False
+        with redirect_stdout(io.StringIO()):
+            verify(map(json.dumps,rows))
+        self.assertEqual(canon('Slovenia'),'kSI')
+        self.assertEqual(canon('sI'),'kSI')
+        self.assertEqual(evaluate('Europe',[('zEU',(1,)),('zEU',(2,))],[('zEU',(2,))]),
+                         (1,0,1,0,1))
+
+    def test_alias_coverage(self):
+        from pathlib import Path
+        from verify import truth
+        names=json.loads(Path('data/aliases.json').read_text())
+        for name in ['air','cities']:
+            for q,e,gold,_,_ in truth(name):
+                for target,_ in gold:
+                    self.assertIn(target,names)

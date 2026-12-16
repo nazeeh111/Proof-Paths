@@ -14,7 +14,7 @@ from paths import engine, REL
 from prepare import triples
 
 GRAPHS=['cities','air','s1000','s10000','s100000','s1000000']
-MODES=['view','walk','epoch','reuse','sql','text']
+MODES=['view','walk','epoch','reuse','sql','filter','text']
 OUT=Path('profiles')
 
 
@@ -62,7 +62,7 @@ def run(name,mode):
                 cpu=platform.machine(),system=platform.system(),python=platform.python_version(),
                 sqlite=sqlite3.sqlite_version,threshold=threshold,observations=[],failures=[])
     events=d['events']
-    if mode=='text':
+    if mode in ('text','filter'):
         # Select the smallest k maximizing full-path recovery at v0 on dev only.
         scores={}
         for k in (1,2,4,8,16,32,64):
@@ -120,9 +120,25 @@ def run(name,mode):
 
 
 if __name__=='__main__':
-    if len(sys.argv)==3 and sys.argv[2] in MODES:
-        run(*sys.argv[1:])
+    import argparse
+    cli=argparse.ArgumentParser()
+    cli.add_argument('--refresh',action='store_true',help='Replace existing timing profiles')
+    cli.add_argument('--method',choices=MODES)
+    cli.add_argument('graphs',nargs='*',help='Space-separated graph names')
+    args=cli.parse_args()
+    graphs=args.graphs or GRAPHS
+    if not set(graphs)<=set(GRAPHS):
+        cli.error('Choose from '+', '.join(GRAPHS))
+    if args.method and len(graphs)==1:
+        target=OUT/f'{graphs[0]}-{args.method}.json'
+        if target.exists() and not args.refresh:
+            print('Already measured',target)
+        else:
+            run(graphs[0],args.method)
     else:
-        for i,g in enumerate(sys.argv[1:] or GRAPHS):
-            for m in MODES[i:]+MODES[:i]:
-                subprocess.run([sys.executable,__file__,g,m],check=True)
+        for i,g in enumerate(graphs):
+            for m in ([args.method] if args.method else MODES[i:]+MODES[:i]):
+                cmd=[sys.executable,__file__,g,'--method',m]
+                if args.refresh:
+                    cmd.append('--refresh')
+                subprocess.run(cmd,check=True)

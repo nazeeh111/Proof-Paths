@@ -111,7 +111,7 @@ class Database:
         self.db = db = sqlite3.connect(':memory:')
         self.mode, self.k, self.version = mode,k,0
         self.retired=set()
-        if mode=='text':
+        if mode in ('text','filter'):
             db.execute('CREATE VIRTUAL TABLE facts USING fts5(s,r,t)')
         else:
             db.execute('CREATE TABLE facts(id INTEGER PRIMARY KEY,s TEXT,r TEXT,t TEXT)')
@@ -132,6 +132,10 @@ class Database:
         self.version+=1
 
     def _search(self,u,r):
+        if self.mode=='filter':
+            expr='s:"'+u.replace('"','""')+'"'
+            return list(self.db.execute('SELECT rowid,t FROM facts WHERE facts MATCH ? AND s=? AND r=? '
+                                        'ORDER BY rank,rowid LIMIT ?', (expr,u,r,self.k)))
         # Quoted field-specific BM25; exact check after punctuation tokenization.
         expr = 's:"'+u.replace('"','""')+'" AND r:"'+r.replace('"','""')+'"'
         rows = self.db.execute('SELECT rowid,t,s,r FROM facts WHERE facts MATCH ? '
@@ -139,7 +143,7 @@ class Database:
         return [(i,v) for i,v,s,p in rows if s==u and p==r]
 
     def ask(self,q):
-        if self.mode=='text':
+        if self.mode in ('text','filter'):
             return self.version,walk(self._search,q)
         u,rels=q
         cols=','.join(f'f{i}.rowid' for i in range(len(rels)))
@@ -150,6 +154,6 @@ class Database:
 
 
 def engine(rows,mode,k=8):
-    if mode in ('sql','text'):
+    if mode in ('sql','text','filter'):
         return Database(rows,mode,k)
     return Graph(rows,mode)

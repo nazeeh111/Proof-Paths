@@ -1,0 +1,283 @@
+{
+ "kAD": [
+  "Andorra",
+  "AD"
+ ],
+ "kAE": [
+  "United Arab Emirates",
+  "UAE",
+  "AE"
+ ],
+ "kAR": [
+  "Argentina",
+  "AR"
+ ],
+ "kAT": [
+  "Austria",
+  "AT"
+ ],
+ "kAU": [
+  "Australia",
+  "AU"
+ ],
+ "kAZ": [
+  "Azerbaijan",
+  "AZ"
+ ],
+ "kBR": [
+  "Brazil",
+  "BR"
+ ],
+ "kCA": [
+  "Canada",
+  "CA"
+ ],
+ "kCH": [
+  "Switzerland",
+  "CH"
+ ],
+ "kCI": [
+  "Ivory Coast",
+  "Côte d’Ivoire",
+  "Côte d'Ivoire",
+  "CI"
+ ],
+ "kCL": [
+  "Chile",
+  "CL"
+ ],
+ "kCN": [
+  "China",
+  "CN"
+ ],
+ "kCO": [
+  "Colombia",
+  "CO"
+ ],
+ "kDE": [
+  "Germany",
+  "DE"
+ ],
+ "kDJ": [
+  "Djibouti",
+  "DJ"
+ ],
+ "kDK": [
+  "Denmark",
+  "DK"
+ ],
+ "kEE": [
+  "Estonia",
+  "EE"
+ ],
+ "kEG": [
+  "Egypt",
+  "EG"
+ ],
+ "kES": [
+  "Spain",
+  "ES"
+ ],
+ "kFI": [
+  "Finland",
+  "FI"
+ ],
+ "kFM": [
+  "Micronesia",
+  "Federated States of Micronesia",
+  "FM"
+ ],
+ "kFR": [
+  "France",
+  "FR"
+ ],
+ "kGB": [
+  "United Kingdom",
+  "GB",
+  "UK"
+ ],
+ "kGR": [
+  "Greece",
+  "GR"
+ ],
+ "kHR": [
+  "Croatia",
+  "HR"
+ ],
+ "kHU": [
+  "Hungary",
+  "HU"
+ ],
+ "kID": [
+  "Indonesia",
+  "ID"
+ ],
+ "kIN": [
+  "India",
+  "IN"
+ ],
+ "kIT": [
+  "Italy",
+  "IT"
+ ],
+ "kJP": [
+  "Japan",
+  "JP"
+ ],
+ "kKE": [
+  "Kenya",
+  "KE"
+ ],
+ "kKH": [
+  "Cambodia",
+  "KH"
+ ],
+ "kKM": [
+  "Comoros",
+  "KM"
+ ],
+ "kLA": [
+  "Laos",
+  "Lao PDR",
+  "LA"
+ ],
+ "kLR": [
+  "Liberia",
+  "LR"
+ ],
+ "kMA": [
+  "Morocco",
+  "MA"
+ ],
+ "kME": [
+  "Montenegro",
+  "ME"
+ ],
+ "kMX": [
+  "Mexico",
+  "MX"
+ ],
+ "kMY": [
+  "Malaysia",
+  "MY"
+ ],
+ "kNG": [
+  "Nigeria",
+  "NG"
+ ],
+ "kNO": [
+  "Norway",
+  "NO"
+ ],
+ "kNZ": [
+  "New Zealand",
+  "NZ"
+ ],
+ "kPE": [
+  "Peru",
+  "PE"
+ ],
+ "kPH": [
+  "Philippines",
+  "PH"
+ ],
+ "kPK": [
+  "Pakistan",
+  "PK"
+ ],
+ "kPL": [
+  "Poland",
+  "PL"
+ ],
+ "kPT": [
+  "Portugal",
+  "PT"
+ ],
+ "kRO": [
+  "Romania",
+  "RO"
+ ],
+ "kRS": [
+  "Serbia",
+  "RS"
+ ],
+ "kRW": [
+  "Rwanda",
+  "RW"
+ ],
+ "kSD": [
+  "Sudan",
+  "SD"
+ ],
+ "kSE": [
+  "Sweden",
+  "SE"
+ ],
+ "kSI": [
+  "Slovenia",
+  "SI"
+ ],
+ "kST": [
+  "São Tomé and Príncipe",
+  "Sao Tome and Principe",
+  "ST"
+ ],
+ "kTD": [
+  "Chad",
+  "TD"
+ ],
+ "kTH": [
+  "Thailand",
+  "TH"
+ ],
+ "kTN": [
+  "Tunisia",
+  "TN"
+ ],
+ "kTW": [
+  "Taiwan",
+  "TW"
+ ],
+ "kUA": [
+  "Ukraine",
+  "UA"
+ ],
+ "kUS": [
+  "United States",
+  "US",
+  "USA"
+ ],
+ "kVC": [
+  "Saint Vincent and the Grenadines",
+  "VC"
+ ],
+ "kVN": [
+  "Vietnam",
+  "VN"
+ ],
+ "kZA": [
+  "South Africa",
+  "ZA"
+ ],
+ "zAF": [
+  "Africa"
+ ],
+ "zAN": [
+  "Antarctica"
+ ],
+ "zAS": [
+  "Asia"
+ ],
+ "zEU": [
+  "Europe"
+ ],
+ "zNA": [
+  "North America"
+ ],
+ "zOC": [
+  "Oceania"
+ ],
+ "zSA": [
+  "South America"
+ ]
+}

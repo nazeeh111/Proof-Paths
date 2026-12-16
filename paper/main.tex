@@ -1,0 +1,248 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,graphicx}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={When a proof changes but the answer does not}}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\us}{\ensuremath{\mu\mathrm{s}}}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries When a proof changes but the answer does not\par}
+\vspace{6pt}
+{\large Maintaining witnesses for multi-hop questions on changing graphs\par}
+\end{center}
+\begin{abstract}
+A correct answer can conceal a broken proof. We study two- and three-hop questions whose evidence changes between reads. A frozen language model selects a path template. An incremental index maintains the ordered fact identifiers that witness each answer, including enough information to recover after all evidence disappears. On two geographic projections, the index returned the exact witness set on 288 held-out snapshots, matching traversal and indexed joins. Unchecked result reuse preserved the right answer on all 48 alternate-path deletions yet displayed an invalid first proof every time. Maintenance shifted cost to writes. When one edit affected 32 registered questions, median time for an edit and 32 reads fell from 89.6 to 67.4 microseconds relative to traversal. At 16 reads traversal won. These are access measurements on a shared CPU. The model selects among two plans, and the edits are simulated. A separate code audit demonstrates how a high key-ranking score can coexist with a misaligned value.
+\end{abstract}
+
+\section{What must change after a deletion?}
+
+Consider a region with two airports in the same country. A query asks on which continent an airport in the region is located. Withdrawing the first airport's country assertion invalidates a specific chain. The second airport still reaches the same continent. An answer-only test would give equal credit to a system that found the surviving chain and one that silently reused the broken chain.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{rllr}
+\toprule
+Version & Change & Displayed fact identifiers & Answer\\
+\midrule
+25 & Initial read & $70793,7843,47796$ & Europe\\
+26 & Unrelated insertion & $70793,7843,47796$ & Europe\\
+27 & Retire 7843 & $70794,38034,47796$ & Europe\\
+28 & Replace 38034 & $70794,100000051,47646$ & Asia\\
+29 & Retire 100000051 & $\varnothing$ & Abstain\\
+30 & Restore both links & $70793,100000052,47796$ & Europe\\
+\bottomrule
+\end{tabular}
+\caption{One replayed airport question. Versions 27 and 28 distinguish a change of proof from a change of answer. Edits are counterfactual.}
+\end{table}
+
+We investigate the price of making this distinction explicit. The contribution is a versioned evaluation with an executable witness-maintenance design and a measured break-even interval. The design builds on incremental view maintenance \cite{ivm} and database provenance \cite{prov}. Our claims concern the cost of evidence access and the correctness of displayed paths.
+
+\clearpage
+\section{An answer contract and its implementation}
+
+Each assertion has an immutable identifier $i$ and a triple $(s_i,p_i,o_i)$. Let $G_v$ contain the live identifiers after batch $v$. An update retires a set of assertions and adds fresh identifiers between two reads. Reasserting the same triple gives it a new identity. For a plan $q=(a,r_1,\ldots,r_h)$ with anchor $a$, define
+\begin{align}
+ P_0(v,q)&=\{(a,())\}, \\
+ P_j(v,q)&=\{(o_i,\pi\cdot i)\mid (u,\pi)\in P_{j-1}(v,q),\
+                 i\in G_v,\ (s_i,p_i)=(u,r_j)\}.
+\end{align}
+The result is the pair $(v,P_h)$. We sort by endpoint then identifier sequence, exposing the first witness and retaining all alternatives. An empty set returns abstention under a closed-world reading of the current graph. It does not assert a real-world negative.
+
+\paragraph{Dependency tracking.}
+On first use, register each reachable nonterminal prefix $(q,\pi)$ at the slot $(u,r_{j+1})$ it would expand next. Keep the slot even when its adjacency list is empty. A complete prefix contributes a witness to the result set. Each edited assertion visits the prefixes registered at its source and predicate. A deletion retracts their extensions through the old edge before unlinking it. An insertion links the new edge and recursively extends those prefixes. At batch end only changed result sets are sorted and published. The implementation serializes calls. It offers neither concurrent snapshot isolation nor persistent history inside the index. The edit log reconstructs older versions.
+
+\paragraph{Why this suffices.}
+Initially exhaustive expansion gives (1)--(2). For a single deletion, a path disappears exactly when it contains the deleted identifier. Its first such occurrence has an unaffected prefix, hence a registration at that edge's slot. Descending from this prefix removes the path and all affected registrations. For an insertion, the prefix preceding the first new occurrence was already registered, even at a previously empty slot. Expansion on the new graph finds every new suffix. A snapshot of the registration list and skipping prefixes already containing the changed identifier avoid double work on repeated edges. Induction over a batch proves the invariant at publication. The argument assumes valid tuples, fresh identifiers, finite positive paths and successful sequential updates.
+
+\paragraph{Cost.}
+Let $L$ count registered prefixes, $W$ complete paths and $E$ edges. For bounded $h$, space is $O(E+L+W+T)$ including $T$ retired identifiers. With explicit prefix tuples, the path term grows by up to a factor $h$. An edit visits matching registrations and changed descendants, plus $\sum_q O(W_q\log(1+W_q))$ for affected outputs. Returning a resident immutable tuple by reference costs expected constant time. Serializing all proofs costs at least their length. Large fan-out can make enumeration prohibitive.
+
+\paragraph{Relation to language systems.}
+Semantic parsing turns questions into executable queries \cite{parse}. Retrieval supplies external evidence \cite{rag}. Here execution is itself structured retrieval. The additional state records dependencies of future reads on present and missing edges. Learned memories such as KBLaM \cite{kblam} and AtlasKV \cite{atlas} inject projected representations into attention. Prefix caching \cite{cache} reuses computation. Neither model weights nor attention caches store the graph in our implementation.
+\clearpage
+\section{Evaluation design}
+
+\paragraph{Sources and edits.}
+We project OurAirports \cite{air} to 95,488 facts and GeoNames cities \cite{cities} to 38,705. Both use opaque region anchors, source entity identifiers, country and continent handles. The city projection uses a fixed country list and shares the airport-derived country-to-continent mapping. We retain only unambiguous mappings. Edges run from region to site, site to country, and country to continent. Two-hop queries ask for country, three-hop queries for continent. Both graphs share a schema and suffixes, so the second is a replication within geography.
+
+Per graph we shuffle eligible regions with seed 1729, reserving four for development and 24 for testing. Each initially has exactly two paths to one country. We ask once before edits, then after each of five batches (Table 1). Regions change sequentially without resetting the graph. Each test set has 120 answerable and 24 empty states. The controlled generator preserves all support IDs, targets, root order and edits across $10^3,10^4,10^5,10^6$ initial facts. Its first 320 facts give 64 regions two paths each. Added rows include same-anchor dead ends every 1,024 rows, off-relation distractors every 32 rows and unrelated subjects otherwise. The verifier checks gold equality across scales. These are repeated cases.
+
+\paragraph{Language interface.}
+We use a frozen Qwen3-0.6B GGUF \cite{qwen}, CPU inference with one thread, and a constrained single-token decision. A quoted anchor is extracted literally and replaced by X. Airport and city nouns become \emph{site}. Given this masked question, the model scores A (country) and B (continent). With $\ell$ denoting next-token logits, the three-hop plan is chosen if
+\begin{equation}
+ \ell_B-\ell_A>\tfrac12\left(\max_{\mathrm{dev},h=2}(\ell_B-\ell_A)
+                      +\min_{\mathrm{dev},h=3}(\ell_B-\ell_A)\right).
+\end{equation}
+We freeze the resulting threshold $-1.31715$ and compile the four templates once. All methods receive the same parsed plan. We check equality to the oracle anchor and relation sequence on each event. Uncalibrated decoding uses threshold zero. No graph fact enters planning.
+
+\paragraph{Comparators.}
+We compare adjacency traversal, parameterized SQLite self-joins generated from the selected plan, a cache cleared after every batch, unchecked reuse, and two SQLite FTS5 variants. Both rank triple fields by BM25 per hop. One searches subject and relation. The tuned alternative ranks the rare subject and applies relation equality as a filter. Both enforce exact subject and predicate identity. For each graph we choose the smallest $k\in\{1,2,4,8,16,32,64\}$ maximizing completed development paths at version zero. These structured lexical baselines exploit the same plan and use identical facts. No dense retrieval, learned reranker or free-form text corpus is implied.
+
+\paragraph{Scoring.}
+A separate relational interpreter reconstructs gold paths at each read. It accepts aliases and any live ordered witness ending at the answer. We distinguish validity of the displayed proof, presence of any valid alternative, and equality of entire witness sets. A stale answer is a past gold endpoint absent now. An unnecessary change is a switch while the gold endpoint set is unchanged. All repeated warm reads must match their first response.
+
+\clearpage
+\section{What the answers and proofs establish}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Method & Answer & First & Any & Exact & Stale & Flips\\
+\midrule
+Maintained & 288 & 240 & 240 & 288 & 0 & 0\\
+Traversal & 288 & 240 & 240 & 288 & 0 & 0\\
+SQL & 288 & 240 & 240 & 288 & 0 & 0\\
+Filtered BM25 & 288 & 240 & 240 & 288 & 0 & 0\\
+Epoch cache & 288 & 240 & 240 & 288 & 0 & 0\\
+Unchecked reuse & 192 & 96 & 144 & 96 & 96 & 0\\
+\bottomrule
+\end{tabular}
+\caption{Paired geographic results on 288 question-version pairs. First and Any count valid proofs on 240 answerable cases. Exact includes the 48 empty sets. There are 96 transitions with unchanged gold answers.}
+\end{table}
+
+\paragraph{Answer stability alone misses two failure modes.}
+The fresh methods agree on every answer. On 96 pairs only the maintained method is correct in its comparison with unchecked reuse, and on none is the reverse true. Reuse misses every replacement and every withdrawal of the final support. On all 48 alternate-path deletions it still contains a valid second witness, but the first uses retired evidence. Restoration creates a subtler error. The original answer becomes true again, yet both of the original proofs still cite retired identifiers. This accounts for another 48 invalid displayed proofs. Rebuilding from final facts revealed mismatches for all 28 registered anchors per geographic graph with unchecked reuse, including development anchors. All fresh methods passed those checks.
+
+\paragraph{Where does the model matter?}
+Raw routing got three of four templates right. Executing those plans against complete evidence yields 114/144 correct per graph, including correct abstentions. Calibration recovers all four templates. A separate check on eight additional phrasings found six correct raw and eight calibrated plan choices. The question vocabulary is narrow. A keyword rule could solve this routing problem. The results isolate access after compilation and do not establish broad semantic parsing ability.
+
+\paragraph{Identical evidence and closed book.}
+For the first four test anchors of each graph family (using the 1,000-fact controlled graph), we also give the same frozen model either the union of gold facts or no facts. Both prompts offer the two possible endpoints across the stream plus unknown. This deliberately leaks candidates to both readers. The exact executor answers all 72 cases from the same evidence. The model scores 24/72 with facts and 18/72 without, with seven evidence-only wins and one loss. It selects A on 66 of 72 distinct prompts. Sorted choices, a tiny sample and this position bias preclude a strong reasoning claim.
+
+\paragraph{Time to first token.}
+With model loading excluded, median/p95 wall seconds to the one constrained token were 24.25/27.63 for planning, 65.67/98.35 for evidence and 31.21/35.55 closed book. We clear attention state between unique prompts and reuse identical decisions. The reader has 60 distinct evidence prompts and 12 closed-book prompts. Peak process RSS was 578 MiB for planning and 560 MiB for reading. These unusually high times reflect severe host contention. The compiled executor emits structured records without token generation.
+\clearpage
+\section{Operating points and scaling}
+
+We used one shared arm64 Mac, CPython 3.12.13 and SQLite 3.53.1. Each comparison uses the same graph and ordered stream. Jobs overlapped with other CPU workloads. The clock starts before the index call and stops when the result tuple returns. Cold means first use of a plan with a built index. Post-edit means first access after a batch. Warm uses five subsequent reads per state. We record parsing, index construction including data loading, editing, rebuilding from final facts and process peak RSS separately. No filesystem cache was flushed. Timings exclude validation and serialization.
+
+\begin{table}[h]
+\centering\small
+\setlength{\tabcolsep}{4.4pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Index & Cold & Post-edit & Warm & Edit & Build / rebuild & MiB\\
+\midrule
+Maintained & 75.1 & 0.46 / 0.96 & 0.38 & 10.35 & 7.05 / 8.46 & 55\\
+Traversal & 51.3 & 2.94 / 4.33 & 2.58 & 4.40 & 5.30 / 5.80 & 62\\
+Epoch cache & 66.8 & 3.85 / 12.92 & 0.29 & 7.21 & 7.04 / 9.02 & 53\\
+Reuse & 47.6 & 0.46 / 1.25 & 0.38 & 5.71 & 8.05 / 6.68 & 53\\
+SQL & 23.3 & 10.42 / 22.25 & 9.00 & 17.38 & 8.54 / 11.58 & 30\\
+BM25 filter & 312.1 & 325 / 143292 & 226.38 & 186.54 & 32.94 / 26.57 & 27\\
+\bottomrule
+\end{tabular}
+\caption{Airport graph. Median microseconds, with p95 also shown for post-edit access. Build and rebuild are wall seconds. RSS covers the process through replay. Unchecked reuse fails the accuracy constraint.}
+\end{table}
+
+\paragraph{Accounting for writes changes the choice.}
+For the airports, traversal plus a single post-edit read took a median 7.90 \us{} against 10.81 \us{} for maintenance. On cities these medians were 7.94 and 8.21 \us. Access alone favored maintenance in both graphs. A warm epoch cache can be faster still. The filtered text index took less resident memory on these runs. Host load varied sharply, particularly during text searches. We retain the extreme tails in the release and draw no hardware-independent ranking from them.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{rrrrrr}
+\toprule
+Facts & $k$ & View & Walk & Epoch & View / walk including edit\\
+\midrule
+$10^3$ & 2 & 0.46 & 2.96 & 3.29 & 7.06 / 7.60\\
+$10^4$ & 4 & 0.50 & 3.19 & 3.46 & 8.54 / 7.88\\
+$10^5$ & 4 & 0.46 & 3.98 & 4.04 & 7.29 / 9.54\\
+$10^6$ & 32 & 0.50 & 10.94 & 10.94 & 10.46 / 22.29\\
+\bottomrule
+\end{tabular}
+\caption{Median post-edit access in \us{} with fixed witnesses. The last column includes the edit in each paired observation. $k$ is the filtered BM25 budget per hop. All four methods matched all 144 answers at each size.}
+\end{table}
+
+At one million facts the maintained index took 60.27 s to build and 65.51 s to rebuild. Its pre-rebuild RSS high-water mark was 116 MiB versus 114 MiB for traversal. These operating-system readings exclude nonresident pages and cannot identify incremental index size. First-read costs include registration. A growing number of wrong branches explains why recomputing from the anchor does more work. No general constant-latency scaling law follows.
+
+\clearpage
+\section{When is maintenance worth the cost?}
+
+An access-only comparison cannot answer the deployment question. If a batch contains one edit and $b$ reads, a simple approximation to the extra cost of maintenance is
+\begin{equation}
+ C_{\rm view}(b)-C_{\rm walk}(b)
+ \simeq (U_{\rm view}-U_{\rm walk}) - b(R_{\rm walk}-R_{\rm view}).
+\end{equation}
+Here $U$ is update cost and $R$ per-read access cost. Sharing and cache state can change both terms. We time the whole batch so the comparison includes interaction between reads and writes.
+
+\begin{figure}[h]
+\centering
+\input{cost.tex}
+\caption{Median wall microseconds per batch (vertical) versus reads after one shared edit (horizontal). All 32 registered questions use the edited suffix. Each group contains 60 measured batches per method.}
+\end{figure}
+
+\paragraph{A controlled reversal.}
+We preregister 32 distinct three-hop paths ending in one common country-to-continent assertion. We alternate the continent on each edit and cycle the first read by seven anchors per step. We rotate method order, discard three warm-up batches per point and compare the same 60 batches. Every result agrees. At 16 reads, maintenance took 56.96 \us{} against 51.83 for traversal and 55.10 for epoch invalidation. At 32 reads it took 67.40 \us{} against 89.62 and 94.75. This brackets a reversal between one write per 16 and one per 32 reads on the sampled grid.
+
+In paired comparisons with traversal, the view won 18/60 batches at 16 reads and 44/60 at 32 reads. The median paired saving rose from $-9.21$ to $21.65$ \us. Resampling 60 paired differences 2,000 times gives descriptive 95\% percentile intervals of $[-11.88,-8.04]$ and $[13.79,26.17]$ \us. Repeated steps on the same machine need not be independent. The intervals describe within-run variation. Process CPU medians also reverse, from 58 versus 52 to 62.5 versus 78.5 \us.
+
+\paragraph{Locality matters.}
+An otherwise identical edit to a disconnected edge touches no registered prefix. Maintenance then beat traversal on median batch time throughout the tested range of 1 to 128 reads. A cache with precise dependency invalidation could narrow that advantage. We compare whole-epoch invalidation and unchecked reuse, leaving the best selective eviction policy open. These tests concern result caches. No transformer key/value reuse is timed.
+\clearpage
+\section{What a pruning audit can establish}
+
+AtlasKV \cite{atlas} addresses injection of external triples into attention. Its Table 3 concerns attention ranks, Figure 4 GPU memory and Table 11 inference time. None directly measures the validity of a path after deletion. We examined the public source at revision \texttt{61e3abc} \cite{code}. The original Llama checkpoints, per-dataset embeddings, evaluation data and cluster assignments were absent from the checkout. This host lacks CUDA. We therefore distinguish source-level tests from all three unverified end-to-end targets.
+
+\paragraph{A value can disagree with its ranked key.}
+Let $S$ be the vector of candidate leaf IDs and $J$ top offsets into the reduced array $K[S]$. The value row accompanying the $j$th selected key must be
+\begin{equation}
+       (K[S[J_j]],V[S[J_j]]) .
+\end{equation}
+The released hierarchical branch gathers $V[J_j]$ from the full values while restoring attention scores to $S[J_j]$. A similar mismatch earlier maps intermediate offsets through unrestricted identifiers. We run the selected source statements on CPU, switching only these two mappings in the repaired arm. Each tree has a planted maximum at all three levels. Values encode row IDs, and we permute storage identically for keys and values. This tests a necessary correspondence independently of linguistic quality.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{rrrrr}
+\toprule
+Leaves & Roots / internal & Top key correct & Its value correct & Wrong pairs\\
+\midrule
+10 & 2 / 4 & 10/10 & 10/10 & 0/100\\
+100 & 5 / 25 & 50/50 & 50/50 & 0/800\\
+1,000 & 10 / 100 & 50/50 & 0/50 & 799/800\\
+10,000 & 22 / 484 & 50/50 & 0/50 & 800/800\\
+10,000 & 200 / 800 & 2/50 & 0/50 & 800/800\\
+\bottomrule
+\end{tabular}
+\caption{Released hierarchical branch with budgets 128, 64 and 16. The flat and corrected branches recovered all planted maxima and associated values. These 210 probes per arm are artificial diagnostic inputs.}
+\end{table}
+
+\paragraph{Limits on reproduction.}
+All five examined Wiki-trained command examples left hierarchy disabled under the shipped parser. They cannot identify the commands used for the published runs. The memory evaluator resets CUDA peak counters after packing. A single dense billion-row float32 input of width 3,072 would require 12.288 TB, a conditional calculation of input storage alone. Subtracting Table 11's unpruned means from the pruned means reproduces differences of 3.10, 2.04, 2.33 and 4.12 seconds across $10^1$ through $10^4$ triples. CPU branch timings omit model inference and transfers. No conclusion about the paper's numerical results or learned-memory quality follows from this probe.
+
+\clearpage
+\section{Limitations and reproducibility}
+
+The two geographic projections contain real memberships, but the stream selects low-degree regions, questions follow templates and every deletion is constructed. We deliberately select a single endpoint at each nonempty version. Consequently the experiment does not test choosing among multiple true answers, uncertain entity linking, negation, arbitrary joins or long recursive proofs. The system trusts committed facts, including erroneous ones. Identifiers make the derivation checkable without establishing truth in the world.
+
+The timestamp contract assumes one writer and readers at batch boundaries. A crash halfway through a batch would require recovery from the log. Latency samples include background contention. Process high-water marks, in particular, should not be extrapolated to GPU allocation or treated as memory savings. The strongest evidence for the crossover comes from interleaving methods at each step and checking the direction again in CPU time.
+
+The \href{https://github.com/nazeeh111/Proof-Paths}{public code and data release} contains both projections, the generator, batches, decisions, query templates, evidence IDs, timings and verification code. The reporting pipeline replays each stream, scores snapshots independently, times shared and unrelated edits, and renders the figure from recorded batch times. The separate pruning harness pins the upstream source hashes. The graph replay needs no network or model weights. Live generation requires the separately identified model. A useful next test is a naturally timestamped edit history with high-degree joins, unseen relations and dependency-aware lazy invalidation.
+
+\small
+\begin{thebibliography}{10}
+\setlength{\itemsep}{2pt}
+\bibitem{ivm} A. Gupta, I. S. Mumick and V. S. Subrahmanian.
+\href{https://doi.org/10.1145/170035.170066}{Maintaining views incrementally}. SIGMOD, 157--166, 1993.
+\bibitem{prov} T. J. Green, G. Karvounarakis and V. Tannen.
+\href{https://doi.org/10.1145/1265530.1265535}{Provenance semirings}. PODS, 31--40, 2007.
+\bibitem{parse} L. Perez-Beltrachini, P. Jain, E. Monti and M. Lapata.
+\href{https://doi.org/10.18653/v1/2023.eacl-main.184}{Semantic parsing for conversational question answering over knowledge graphs}. EACL, 2507--2522, 2023.
+\bibitem{rag} P. Lewis et al. Retrieval-augmented generation for knowledge-intensive NLP tasks. \ax{2005.11401}, 2020.
+\bibitem{kblam} X. Wang, T. Isazawa, L. Mikaelyan and J. Hensman.
+KBLaM: Knowledge Base augmented Language Model. \ax{2410.10450}, 2024.
+\bibitem{atlas} H. Huang, H. T. Tsang, J. Bai, X. Peng, G. Zhang and Y. Song.
+AtlasKV: Augmenting LLMs with Billion-Scale Knowledge Graphs in 20GB VRAM. ICLR, 2026. \ax{2510.17934v2}.
+\bibitem{cache} B. J. Chan, C.-T. Chen, J.-H. Cheng and H.-H. Huang.
+Don't Do RAG: When Cache-Augmented Generation is All You Need for Knowledge Tasks. \ax{2412.15605}, 2024.
+\bibitem{air} OurAirports. \href{https://ourairports.com/data/}{Airport data}, revision \texttt{0ec71d5}. Public domain.
+\bibitem{cities} GeoNames. \href{https://github.com/datasets/world-cities/tree/0cd5d68d725cfa71e28a4eca4408e2fabd4a5b0e}{World Cities}, via Lexman and Open Knowledge Foundation, revision \texttt{0cd5d68}. Adapted under CC BY 4.0.
+\bibitem{qwen} A. Yang et al. Qwen3 Technical Report. \ax{2505.09388}, 2025.
+\bibitem{code} HKUST-KnowComp. \href{https://github.com/HKUST-KnowComp/AtlasKV/tree/61e3abc1fb09fbfb426cfc847c4c26c5e94bcaeb}{AtlasKV source code}, revision \texttt{61e3abc}. Hierarchical and flat attention branches, evaluation driver and example commands.
+\end{thebibliography}
+\end{document}

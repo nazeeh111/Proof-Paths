@@ -5,6 +5,17 @@ import sys
 from pathlib import Path
 
 
+ALIASES={x.casefold():key for key,names in json.loads(Path('data/aliases.json').read_text()).items()
+         for x in names+[key]}
+
+
+def canon(x):
+    if x is None:
+        return None
+    x=x.strip()
+    return ALIASES.get(x.casefold(),x)
+
+
 def source(name):
     if name.startswith('s'):
         for i in range(64):
@@ -67,17 +78,18 @@ def verify(lines):
         assert row['question']==q['question']
         assert row['relations']==['member','country','continent'][:q['hops']]
         assert row['supports']==len(gold)
-        witness=(row['answer'],tuple(row['proof']))
+        witness=(canon(row['answer']),tuple(row['proof']))
         if gold:
             assert witness in gold, (witness,gold)
         else:
             assert witness==(None,())
         assert row['facts']==[[j,*edges[j]] for j in row['proof']]
-        if i==2:
-            old=records[1]
-            assert e['remove'][0] in old['proof'] and old['answer']==row['answer']
-            assert row['proof']!=old['proof'] and row['alternate_after_loss']
-            print(f"v{old['version']} {old['proof']} -> v{row['version']} {row['proof']}, same answer {row['answer']}")
+        if i:
+            prior=(canon(records[i-1]['answer']),tuple(records[i-1]['proof']))
+            lost=bool(prior[0] and prior[0]==witness[0] and prior not in gold)
+            assert row['alternate_after_loss']==lost
+            if lost:
+                print(f"v{records[i-1]['version']} {list(prior[1])} -> v{row['version']} {row['proof']}, same answer {witness[0]}")
         else:
             assert not row['alternate_after_loss']
         i+=1

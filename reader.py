@@ -19,6 +19,9 @@ def cases(name,i):
             continue
         version,paths=graph.ask((q['anchor'],REL[:q['hops']]))
         ids=sorted({x for _,path in paths for x in path})
+        # Check that the precise union passed to the reader suffices by itself.
+        evidence=Graph([(j,*graph.live[j]) for j in ids])
+        assert evidence.ask((q['anchor'],REL[:q['hops']]))[1]==paths
         facts=[' '.join(graph.live[j]) for j in ids]
         snapshots.append((version,e['phase'],ids,' / '.join(facts) or 'none',
                           paths[0][0] if paths else None))
