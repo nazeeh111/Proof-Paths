@@ -1,0 +1,355 @@
+{
+  "commit": "61e3abc1fb09fbfb426cfc847c4c26c5e94bcaeb",
+  "hashes": {
+    "src/atlaskv/models/llama3_model.py": "0807625be4a468e2e463e1d49e7a71b953181932f9c5e6f32b598fe7c7af05ce",
+    "experiments/eval.py": "a3b5667911bc9e10ee2e30196c4d24631abb260fd6fd894035ab3c4e0781362c"
+  },
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "python": "3.12.13",
+  "numpy": "2.3.5",
+  "torch": "2.6.0",
+  "cuda_available": false,
+  "threads": 1,
+  "scripts": {
+    "test_acc/test_wiki_on_cc_allminilm.sh": {
+      "use_kg": true,
+      "hierarchy": false,
+      "n": 10000,
+      "samples": 50,
+      "top_k_if_enabled": [
+        128,
+        64,
+        16
+      ]
+    },
+    "test_acc/test_wiki_on_enron_allminilm.sh": {
+      "use_kg": true,
+      "hierarchy": false,
+      "n": 10000,
+      "samples": 50,
+      "top_k_if_enabled": [
+        128,
+        64,
+        16
+      ]
+    },
+    "test_acc/test_wiki_on_pes2o_allminilm.sh": {
+      "use_kg": true,
+      "hierarchy": false,
+      "n": 10000,
+      "samples": 50,
+      "top_k_if_enabled": [
+        128,
+        64,
+        16
+      ]
+    },
+    "test_mem/test_wiki_on_cc_bigoai.sh": {
+      "use_kg": true,
+      "hierarchy": false,
+      "n": 100000,
+      "samples": 50,
+      "top_k_if_enabled": [
+        128,
+        64,
+        16
+      ]
+    },
+    "test_mem/test_wiki_on_pes2o_bigoai.sh": {
+      "use_kg": true,
+      "hierarchy": false,
+      "n": 100000,
+      "samples": 50,
+      "top_k_if_enabled": [
+        128,
+        64,
+        16
+      ]
+    }
+  },
+  "controlled_cpu": [
+    {
+      "n": 10,
+      "roots": 2,
+      "inter": 4,
+      "mode": "published_code",
+      "trials": 10,
+      "key_hit1": 10,
+      "key_hit5": 10,
+      "value_hit1": 10,
+      "selected": 100,
+      "mispaired": 0,
+      "outside_root": 0,
+      "cpu_us_p50": 1397.65,
+      "cpu_us_p95": 501550.59
+    },
+    {
+      "n": 10,
+      "roots": 2,
+      "inter": 4,
+      "mode": "reindexed",
+      "trials": 10,
+      "key_hit1": 10,
+      "key_hit5": 10,
+      "value_hit1": 10,
+      "selected": 100,
+      "mispaired": 0,
+      "outside_root": 0,
+      "cpu_us_p50": 2183.27,
+      "cpu_us_p95": 102654.28
+    },
+    {
+      "n": 10,
+      "roots": 2,
+      "inter": 4,
+      "mode": "flat",
+      "trials": 10,
+      "key_hit1": 10,
+      "key_hit5": 10,
+      "value_hit1": 10,
+      "selected": 100,
+      "mispaired": 0,
+      "outside_root": 0,
+      "cpu_us_p50": 133.96,
+      "cpu_us_p95": 8078.53
+    },
+    {
+      "n": 100,
+      "roots": 5,
+      "inter": 25,
+      "mode": "published_code",
+      "trials": 50,
+      "key_hit1": 50,
+      "key_hit5": 50,
+      "value_hit1": 50,
+      "selected": 800,
+      "mispaired": 0,
+      "outside_root": 0,
+      "cpu_us_p50": 21160.71,
+      "cpu_us_p95": 356377.45
+    },
+    {
+      "n": 100,
+      "roots": 5,
+      "inter": 25,
+      "mode": "reindexed",
+      "trials": 50,
+      "key_hit1": 50,
+      "key_hit5": 50,
+      "value_hit1": 50,
+      "selected": 800,
+      "mispaired": 0,
+      "outside_root": 0,
+      "cpu_us_p50": 83440.69,
+      "cpu_us_p95": 422168.58
+    },
+    {
+      "n": 100,
+      "roots": 5,
+      "inter": 25,
+      "mode": "flat",
+      "trials": 50,
+      "key_hit1": 50,
+      "key_hit5": 50,
+      "value_hit1": 50,
+      "selected": 5000,
+      "mispaired": 0,
+      "outside_root": 0,
+      "cpu_us_p50": 231.69,
+      "cpu_us_p95": 95325.68
+    },
+    {
+      "n": 1000,
+      "roots": 10,
+      "inter": 100,
+      "mode": "published_code",
+      "trials": 50,
+      "key_hit1": 50,
+      "key_hit5": 50,
+      "value_hit1": 0,
+      "selected": 800,
+      "mispaired": 799,
+      "outside_root": 0,
+      "cpu_us_p50": 128858.88,
+      "cpu_us_p95": 381944.08
+    },
+    {
+      "n": 1000,
+      "roots": 10,
+      "inter": 100,
+      "mode": "reindexed",
+      "trials": 50,
+      "key_hit1": 50,
+      "key_hit5": 50,
+      "value_hit1": 50,
+      "selected": 800,
+      "mispaired": 0,
+      "outside_root": 0,
+      "cpu_us_p50": 163053.77,
+      "cpu_us_p95": 414747.99
+    },
+    {
+      "n": 1000,
+      "roots": 10,
+      "inter": 100,
+      "mode": "flat",
+      "trials": 50,
+      "key_hit1": 50,
+      "key_hit5": 50,
+      "value_hit1": 50,
+      "selected": 50000,
+      "mispaired": 0,
+      "outside_root": 0,
+      "cpu_us_p50": 267.52,
+      "cpu_us_p95": 41509.31
+    },
+    {
+      "n": 10000,
+      "roots": 22,
+      "inter": 484,
+      "mode": "published_code",
+      "trials": 50,
+      "key_hit1": 50,
+      "key_hit5": 50,
+      "value_hit1": 0,
+      "selected": 800,
+      "mispaired": 800,
+      "outside_root": 0,
+      "cpu_us_p50": 228876.92,
+      "cpu_us_p95": 511599.78
+    },
+    {
+      "n": 10000,
+      "roots": 22,
+      "inter": 484,
+      "mode": "reindexed",
+      "trials": 50,
+      "key_hit1": 50,
+      "key_hit5": 50,
+      "value_hit1": 50,
+      "selected": 800,
+      "mispaired": 0,
+      "outside_root": 0,
+      "cpu_us_p50": 349610.9,
+      "cpu_us_p95": 586820.9
+    },
+    {
+      "n": 10000,
+      "roots": 22,
+      "inter": 484,
+      "mode": "flat",
+      "trials": 50,
+      "key_hit1": 50,
+      "key_hit5": 50,
+      "value_hit1": 50,
+      "selected": 500000,
+      "mispaired": 0,
+      "outside_root": 0,
+      "cpu_us_p50": 6251.83,
+      "cpu_us_p95": 152772.24
+    },
+    {
+      "n": 10000,
+      "roots": 200,
+      "inter": 800,
+      "mode": "published_code",
+      "trials": 50,
+      "key_hit1": 2,
+      "key_hit5": 2,
+      "value_hit1": 0,
+      "selected": 800,
+      "mispaired": 800,
+      "outside_root": 1170,
+      "cpu_us_p50": 273060.85,
+      "cpu_us_p95": 597798.57
+    },
+    {
+      "n": 10000,
+      "roots": 200,
+      "inter": 800,
+      "mode": "reindexed",
+      "trials": 50,
+      "key_hit1": 50,
+      "key_hit5": 50,
+      "value_hit1": 50,
+      "selected": 800,
+      "mispaired": 0,
+      "outside_root": 0,
+      "cpu_us_p50": 337307.35,
+      "cpu_us_p95": 614646.1
+    },
+    {
+      "n": 10000,
+      "roots": 200,
+      "inter": 800,
+      "mode": "flat",
+      "trials": 50,
+      "key_hit1": 50,
+      "key_hit5": 50,
+      "value_hit1": 50,
+      "selected": 500000,
+      "mispaired": 0,
+      "outside_root": 0,
+      "cpu_us_p50": 12658.25,
+      "cpu_us_p95": 142574.39
+    }
+  ],
+  "table11_recomputed_delta_s_from_published_means": {
+    "10": 3.1,
+    "100": 2.04,
+    "1000": 2.33,
+    "10000": 4.12
+  },
+  "analytic_payload_bytes": {
+    "1": {
+      "bf16_projected_leaf_kv": 180224,
+      "one_fp32_minilm_matrix": 1536,
+      "one_fp32_bigoai_matrix": 12288
+    },
+    "10": {
+      "bf16_projected_leaf_kv": 1802240,
+      "one_fp32_minilm_matrix": 15360,
+      "one_fp32_bigoai_matrix": 122880
+    },
+    "100": {
+      "bf16_projected_leaf_kv": 18022400,
+      "one_fp32_minilm_matrix": 153600,
+      "one_fp32_bigoai_matrix": 1228800
+    },
+    "1000": {
+      "bf16_projected_leaf_kv": 180224000,
+      "one_fp32_minilm_matrix": 1536000,
+      "one_fp32_bigoai_matrix": 12288000
+    },
+    "10000": {
+      "bf16_projected_leaf_kv": 1802240000,
+      "one_fp32_minilm_matrix": 15360000,
+      "one_fp32_bigoai_matrix": 122880000
+    },
+    "100000": {
+      "bf16_projected_leaf_kv": 18022400000,
+      "one_fp32_minilm_matrix": 153600000,
+      "one_fp32_bigoai_matrix": 1228800000
+    },
+    "1000000": {
+      "bf16_projected_leaf_kv": 180224000000,
+      "one_fp32_minilm_matrix": 1536000000,
+      "one_fp32_bigoai_matrix": 12288000000
+    },
+    "10000000": {
+      "bf16_projected_leaf_kv": 1802240000000,
+      "one_fp32_minilm_matrix": 15360000000,
+      "one_fp32_bigoai_matrix": 122880000000
+    },
+    "100000000": {
+      "bf16_projected_leaf_kv": 18022400000000,
+      "one_fp32_minilm_matrix": 153600000000,
+      "one_fp32_bigoai_matrix": 1228800000000
+    },
+    "1000000000": {
+      "bf16_projected_leaf_kv": 180224000000000,
+      "one_fp32_minilm_matrix": 1536000000000,
+      "one_fp32_bigoai_matrix": 12288000000000
+    }
+  }
+}

@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.DS_Store
+.env*
+*.gguf
+*.safetensors
+.venv/
+.stackplus-review/
+local/
+*.log
+*.aux
+*.out
