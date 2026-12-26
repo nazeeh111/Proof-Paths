@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file."
+title: "Proof-Paths"
+type: software
+authors:
+  - family-names: "Abdul-Hadi"
+    given-names: "Nazeeh"
+    orcid: "https://orcid.org/0009-0002-8713-2577"
+repository-code: "https://github.com/nazeeh111/Proof-Paths"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25341978"
+    description: "Zenodo version DOI: When a proof changes but the answer does not"
+  - type: doi
+    value: "10.5281/zenodo.25341977"
+    description: "Zenodo concept DOI: When a proof changes but the answer does not"
